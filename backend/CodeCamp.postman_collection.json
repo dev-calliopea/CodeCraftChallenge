@@ -1,0 +1,550 @@
+{
+	"info": {
+		"_postman_id": "d635f935-4ee2-40f6-a280-8cce5dc2546d",
+		"name": "CodeCamp",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "33962633",
+		"_collection_link": "https://api-rest-7920.postman.co/workspace/E-Nes~d276e881-8369-4d63-91f3-6eb35b11cd87/collection/33962633-d635f935-4ee2-40f6-a280-8cce5dc2546d?action=share&source=collection_link&creator=33962633"
+	},
+	"item": [
+		{
+			"name": "Submit",
+			"item": [
+				{
+					"name": "TestEndpointSubmit",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODJmMTljZDUxZWM3YmQzZjYxMzE2MTQiLCJyb2xlcyI6WyJ1c2VyIl0sImlhdCI6MTc0NzkxNzMzNCwiZXhwIjoxNzQ4NTIyMTM0fQ.Lt4NrmysqRfHeLdIU3K05IQaNPocwmm6zi30rmCnNhw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"language_id\": 71,\r\n    \"source_code\": \"YSwgYiA9IG1hcChpbnQsIGlucHV0KCkuc3BsaXQoKSkKcHJpbnQoYSArIGIp\",\r\n    \"challenge_id\": \"682f19cb51ec7bd3f61315f7\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/submissions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"submissions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TestGetOneSubmit",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODJlZjQ0MTM2NDAxNDk3NjY1ZDk2ZTciLCJyb2xlcyI6WyJ1c2VyIl0sImlhdCI6MTc0NzkwODk3MywiZXhwIjoxNzQ4NTEzNzczfQ.tr3PmkZKpIjPJR1n7OfffvchGsDQcltZ_g64D2CFYXw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"code\":\"print(42)\",\r\n    \"languageId\":71,\r\n    \"stdin\":\"\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/submissions/682ef97351d1b2e421752367",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"submissions",
+								"682ef97351d1b2e421752367"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TestGetAllSubmit",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODJlZjQ0MTM2NDAxNDk3NjY1ZDk2ZTciLCJyb2xlcyI6WyJ1c2VyIl0sImlhdCI6MTc0NzkwOTc3MCwiZXhwIjoxNzQ4NTE0NTcwfQ.K0i8vZucckSsHpKarRoe7fr2u12tIrXvSLouKjoFPAk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/submissions?user_id=682ef44136401497665d96e7",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"submissions"
+							],
+							"query": [
+								{
+									"key": "user_id",
+									"value": "682ef44136401497665d96e7"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Languages",
+			"item": [
+				{
+					"name": "TestEndPointLanguage",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"code\":\"print(42)\",\r\n    \"languageId\":71,\r\n    \"stdin\":\"\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/languages",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"languages"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Challenges",
+			"item": [
+				{
+					"name": "GetAllChallenges",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/challenges",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"challenges"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetOneChallenge",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/challenges/682c996c006cc20c2cf2595c",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"challenges",
+								"682c996c006cc20c2cf2595c"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TestCase",
+			"item": [
+				{
+					"name": "GetAllTestCases",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/testCase",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"testCase"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "CreateUserAsAdmin",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODJkZDUxNzg2NjM2ODZhOWVmYzk1NGYiLCJyb2xlcyI6WyJ1c2VyIl0sImlhdCI6MTc0NzgzNDM4NiwiZXhwIjoxNzQ4NDM5MTg2fQ.tDLM3U7cT-TIxX4DmuOQL3_mNMGo0nNCkZXh3FFRGV8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"test@example.com\",\r\n  \"password\": \"MySecurePassword123!\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetUsers",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODJkZDUxNzg2NjM2ODZhOWVmYzk1NGYiLCJyb2xlcyI6WyJ1c2VyIl0sImlhdCI6MTc0NzgzNDM4NiwiZXhwIjoxNzQ4NDM5MTg2fQ.tDLM3U7cT-TIxX4DmuOQL3_mNMGo0nNCkZXh3FFRGV8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetLeaderboard",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODJlZjQ0MTM2NDAxNDk3NjY1ZDk2ZTciLCJyb2xlcyI6WyJ1c2VyIl0sImlhdCI6MTc0NzkwOTQzMiwiZXhwIjoxNzQ4NTE0MjMyfQ.opdLfOTgpeMIU8ikoUxIJ36DlsFLhQ_mUSPt674Y364",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/users/leaderboard",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"users",
+								"leaderboard"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetUserOne",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODJkZDUxNzg2NjM2ODZhOWVmYzk1NGYiLCJyb2xlcyI6WyJ1c2VyIl0sImlhdCI6MTc0NzgzNDM4NiwiZXhwIjoxNzQ4NDM5MTg2fQ.tDLM3U7cT-TIxX4DmuOQL3_mNMGo0nNCkZXh3FFRGV8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/users/682dd5178663686a9efc954f",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"users",
+								"682dd5178663686a9efc954f"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"user@example.com\",\r\n  \"password\": \"userpassword\",\r\n  \"displayName\": \"TestUser\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/auth/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"user@example.com\",\r\n  \"password\": \"userpassword\"\r\n\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TestJudgeO",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:4000/api/languages",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"languages"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TestAuthenticate",
+			"request": {
+				"auth": {
+					"type": "apikey",
+					"apikey": [
+						{
+							"key": "value",
+							"value": "qKTpn2pC5vrbBYru5RY6STLhjhxxACEZ",
+							"type": "string"
+						},
+						{
+							"key": "key",
+							"value": "CodeCraft-Auth-Token",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:2358/authenticate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2358",
+					"path": [
+						"authenticate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TestAuthorize",
+			"request": {
+				"auth": {
+					"type": "apikey",
+					"apikey": [
+						{
+							"key": "key",
+							"value": "Admin-CodeCraft-Auth-Token",
+							"type": "string"
+						},
+						{
+							"key": "value",
+							"value": "KmbRTZn5LHz3pmuZSEMqrY76kzPFb937",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:2358/authenticate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2358",
+					"path": [
+						"authenticate"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

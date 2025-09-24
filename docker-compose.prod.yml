@@ -1,0 +1,98 @@
+version: '3.8'
+
+x-logging: &default-logging
+  logging:
+    driver: json-file
+    options:
+      max-size: 100M
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+    image: codecraft-frontend:prod
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - VITE_API_URL=https://codeCraft.nureya.fr/api
+    restart: always
+    <<: *default-logging
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.prod
+    image: codecraft-backend:prod
+    ports:
+      - "7000:7000"
+    environment:
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://mongo:27017/${MONGODB_DATABASE}
+      - JWT_SECRET=${JWT_SECRET}
+      - JUDGE0_URL=http://server:2358
+    depends_on:
+      - mongo
+    restart: always
+    <<: *default-logging
+
+  mongo:
+    image: mongo:8.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGODB_USER}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGODB_PASSWORD}
+      - MONGO_INITDB_DATABASE=${MONGODB_DATABASE}
+    restart: always
+    <<: *default-logging
+
+  server:
+    image: judge0/judge0:1.13.1
+    volumes:
+      - ./judge0-v1.13.1/judge0.conf:/judge0.conf:ro
+    ports:
+      - "2358:2358"
+    privileged: true
+    restart: always
+    <<: *default-logging
+
+  workers:
+    image: judge0/judge0:1.13.1
+    command: ["./scripts/workers"]
+    volumes:
+      - ./judge0-v1.13.1/judge0.conf:/judge0.conf:ro
+    privileged: true
+    restart: always
+    <<: *default-logging
+
+  db:
+    image: postgres:16.2
+    ports:
+      - "5432:5432"
+    env_file: ./judge0-v1.13.1/judge0.conf
+    volumes:
+      - data:/var/lib/postgresql/data/
+    restart: always
+    <<: *default-logging
+
+  redis:
+    image: redis:7.2.4
+    ports:
+      - "6379:6379"
+    command:
+      [
+        "bash",
+        "-c",
+        'docker-entrypoint.sh --appendonly no --requirepass "$${REDIS_PASSWORD}"',
+      ]
+    env_file: ./judge0-v1.13.1/judge0.conf
+    restart: always
+    <<: *default-logging
+
+volumes:
+  mongo_data:
+  data:
